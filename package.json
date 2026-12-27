@@ -8,6 +8,7 @@
     "test": "npm test --workspace server",
     "db:generate": "npm run prisma:generate --workspace server",
     "db:migrate": "npm run prisma:migrate --workspace server",
+    "db:deploy": "npm run prisma:deploy --workspace server",
     "db:seed": "npm run prisma:seed --workspace server"
   },
   "workspaces": ["server", "client"],

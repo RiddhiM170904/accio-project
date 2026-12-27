@@ -355,6 +355,15 @@ MySQL 8 is the configured database. Update `server/.env` with the password you c
 CREATE DATABASE krikbuzz CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
+## Vercel demo mode
+
+The frontend defaults to local demo mode when `VITE_DEMO_MODE` is not set to `false`. It uses `client/src/mock/demoData.json` and can be deployed to Vercel without the backend. Demo login:
+
+```text
+admin@gmail.com
+admin1234
+```
+
 Then run:
 
 ```bash

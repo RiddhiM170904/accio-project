@@ -25,3 +25,4 @@
 .delayed-prediction p { color: #effcf6; min-height: 2.7rem; }
 .delayed-prediction button { width: 100%; }
 @media (max-width: 800px) { .experience-grid { grid-template-columns: 1fr; } }
+.demo-hint { color: #73e6ae; font-size: .85rem; }

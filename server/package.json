@@ -9,9 +9,11 @@
     "test": "node --test",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:deploy": "prisma migrate deploy",
     "prisma:seed": "node prisma/seed.js",
     "db:generate": "npm run prisma:generate",
     "db:migrate": "npm run prisma:migrate",
+    "db:deploy": "npm run prisma:deploy",
     "db:seed": "npm run prisma:seed"
   },
   "dependencies": {
@@ -23,12 +25,12 @@
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
     "@prisma/client": "^6.1.0",
+    "prisma": "^6.1.0",
     "ws": "^8.18.0",
     "zod": "^3.24.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.9",
-    "prisma": "^6.1.0",
     "supertest": "^7.0.0"
   }
 }
