@@ -60,7 +60,7 @@ Krikbuzz Live is designed to deliver a fast, interactive cricket experience wher
 | Styling | Tailwind CSS |
 | Backend | Node.js, Express.js |
 | Real-time Communication | WebSockets / Socket.IO |
-| Database | PostgreSQL / MongoDB |
+| Database | MySQL |
 | Authentication | JWT, bcrypt |
 | AI Integration | Gemini / Groq / OpenRouter |
 | Real-time Scaling | Redis Pub/Sub |
@@ -212,7 +212,7 @@ The backend retrieves relevant statistics from the database and supplies them as
 ### Prerequisites
 - Node.js (18+)
 - npm
-- PostgreSQL or MongoDB
+- MySQL 8+
 - Redis (optional, for multi-instance scaling)
 - AI provider API key
 
@@ -338,3 +338,26 @@ The primary focus is delivering accurate live updates, reliable reconnection, fa
 **Built with ❤️ for cricket fans.**
 
 🏏 *Every ball matters. Every second counts.*
+
+## Stage 3: predictions and leaderboard
+
+Stage 3 adds `POST /api/matches/:id/predictions` for authenticated FAN users and `GET /api/matches/:id/leaderboard`. Prediction buckets are `RUNS_0_5`, `RUNS_6_10`, and `RUNS_11_PLUS`. The first delivery event locks that over; six legal deliveries complete and score it atomically. A `leaderboard_update` WebSocket event is emitted after scoring commits.
+
+## Stage 5: Ask the Match
+
+The authenticated endpoint `POST /api/matches/:id/ask` classifies supported cricket questions, queries verified MySQL match data, and returns a grounded answer. Unsupported questions are refused instead of answered from invented statistics. The Match Centre also includes a delayed next-over pulse that uses a React `useState`/`async` hook with a randomized 10–15 second analysis delay for a more realistic live experience.
+
+## MySQL setup
+
+MySQL 8 is the configured database. Update `server/.env` with the password you created for the local MySQL user, then create the database once:
+
+```sql
+CREATE DATABASE krikbuzz CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Then run:
+
+```bash
+npm run db:migrate
+npm run db:seed
+```

@@ -6,3 +6,6 @@ dist/
 coverage/
 *.log
 server/prisma/dev.db
+ai-service/.env
+ai-service/venv/
+__pycache__/
